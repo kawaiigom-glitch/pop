@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="light" lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>내 취향 저장소 — 영국 밴드 아카이브 목록</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fff8f5",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#faf2ee",
+            "surface-container": "#f4ece8",
+            "surface-container-high": "#eee7e3",
+            "surface-container-highest": "#e9e1dd",
+            "on-surface": "#1e1b19",
+            "on-surface-variant": "#424844",
+            "outline": "#727974",
+            "outline-variant": "#c1c8c3",
+            "primary": "#07241a",
+            "primary-container": "#1e3a2f",
+            "on-primary": "#ffffff",
+            "secondary": "#aa361e"
+          },
+          fontFamily: {
+            "headline-lg": ["Playfair Display", "serif"],
+            "headline-md": ["Playfair Display", "serif"],
+            "headline-sm": ["Playfair Display", "serif"],
+            "label-lg": ["Space Grotesk", "sans-serif"],
+            "label-md": ["Space Grotesk", "sans-serif"],
+            "label-sm": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .tactile-card {
+      box-shadow: 2px 2px 0px #c1c8c3;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .tactile-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #07241a;
+    }
+    .tactile-btn {
+      box-shadow: 2px 2px 0px #1e1b19;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .tactile-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #1e1b19;
+    }
+    .tag-britpop {
+      background-color: #E0E7FF;
+      color: #312E81;
+    }
+    .tag-madchester {
+      background-color: #FFEDD5;
+      color: #9A3412;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased selection:bg-[#caeada] selection:text-[#032017]">
+  
+  <!-- Top Navigation Bar -->
+  <header class="bg-surface-container-low border-b border-outline-variant sticky top-0 z-40 shadow-sm">
+    <div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a class="font-headline-md text-xl sm:text-2xl font-bold text-on-surface tracking-tight hover:text-primary transition-colors" href="index.html">
+          🎸 내 취향 저장소
+        </a>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant border border-outline-variant font-label-sm text-xs tracking-wider">
+          UK BANDS
+        </span>
+      </div>
+      <nav class="flex items-center gap-5 sm:gap-8">
+        <a class="text-on-surface-variant font-label-lg text-sm pb-1 hover:text-primary transition-colors" href="index.html">
+          홈
+        </a>
+        <a class="border-b-2 border-primary text-primary font-label-lg text-sm pb-1 font-semibold" href="list.html">
+          목록
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 md:py-12">
+    <!-- Page Header Area -->
+    <section class="mb-6 sm:mb-8 pb-6 sm:pb-8 border-b border-outline-variant">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+        <div>
+          <span class="inline-block font-label-sm text-xs font-bold text-secondary mb-1 sm:mb-2 tracking-widest">
+            ARCHIVE CATALOGUE · 1980–1999
+          </span>
+          <h1 class="font-headline-lg text-2xl sm:text-3xl md:text-4xl font-bold text-on-surface mb-2 sm:mb-3">
+            영국 밴드 아카이브
+          </h1>
+          <p class="font-body-md text-sm sm:text-base text-on-surface-variant max-w-2xl">
+            카테고리를 선택해 브릿팝 및 매드체스터 밴드를 둘러보세요.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Tabs -->
+    <section class="mb-8">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <button class="filter-btn tactile-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg font-label-md text-xs font-bold bg-primary text-white border border-primary" data-category="전체" id="filter-all">
+          [전체]
+        </button>
+        <button class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg font-label-md text-xs font-bold bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary transition-all" data-category="브릿팝" id="filter-britpop">
+          [브릿팝]
+        </button>
+        <button class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg font-label-md text-xs font-bold bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary transition-all" data-category="매드체스터" id="filter-madchester">
+          [매드체스터]
+        </button>
+      </div>
+    </section>
+
+    <!-- Band Cards Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="band-list">
+      <!-- 동적 렌더링 영역 -->
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-high border-t border-outline-variant py-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6 text-center text-on-surface-variant font-label-sm text-xs">
+      <p>© 2026 내 취향 저장소 · 영국 밴드(브릿팝 &amp; 매드체스터) 아카이브 · NME &amp; MELODY MAKER VINTAGE EDITION</p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const bandListContainer = document.getElementById("band-list");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+
+      function renderBands(category) {
+        bandListContainer.innerHTML = "";
+
+        const filtered = category === "전체"
+          ? bandsData
+          : bandsData.filter(b => b.category === category);
+
+        if (filtered.length === 0) {
+          bandListContainer.innerHTML = `<div class="col-span-full py-16 text-center font-body-md text-on-surface-variant">해당 카테고리의 밴드가 없습니다.</div>`;
+          return;
+        }
+
+        filtered.forEach(band => {
+          const tagClass = band.category === "브릿팝" ? "tag-britpop" : "tag-madchester";
+          const card = document.createElement("a");
+          card.href = `detail.html?id=${band.id}`;
+          card.className = "group flex flex-col bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden tactile-card";
+          card.innerHTML = `
+            <div class="aspect-[16/10] w-full overflow-hidden bg-surface-container">
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${band.imageUrl}" alt="${band.title}">
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded font-label-sm text-xs font-semibold ${tagClass}">
+                    ${band.category}
+                  </span>
+                  <span class="font-label-sm text-xs text-on-surface-variant font-medium">
+                    ${band.formed || "UK BAND"}
+                  </span>
+                </div>
+                <h3 class="font-headline-md text-xl font-bold text-on-surface group-hover:text-secondary transition-colors mb-2 leading-snug">
+                  ${band.title}
+                </h3>
+                <p class="font-body-sm text-sm text-on-surface-variant line-clamp-2 leading-relaxed">
+                  ${band.summary}
+                </p>
+              </div>
+              <div class="pt-4 border-t border-outline-variant flex items-center justify-between font-label-sm text-xs text-primary font-semibold">
+                <span>자세히 보기</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </div>
+          `;
+          bandListContainer.appendChild(card);
+        });
+      }
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach(b => {
+            b.className = "filter-btn px-5 py-2.5 rounded-lg font-label-md text-xs font-bold bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:border-primary transition-all";
+          });
+          btn.className = "filter-btn tactile-btn px-5 py-2.5 rounded-lg font-label-md text-xs font-bold bg-primary text-white border border-primary";
+          const selectedCategory = btn.getAttribute("data-category");
+          renderBands(selectedCategory);
+        });
+      });
+
+      renderBands("전체");
+    });
+  </script>
+</body>
+</html>
