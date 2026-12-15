@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html class="light" lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>내 취향 저장소 — 90년대 영국 인디 음악 아카이브</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fff8f5",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#faf2ee",
+            "surface-container": "#f4ece8",
+            "surface-container-high": "#eee7e3",
+            "surface-container-highest": "#e9e1dd",
+            "on-surface": "#1e1b19",
+            "on-surface-variant": "#424844",
+            "outline": "#727974",
+            "outline-variant": "#c1c8c3",
+            "primary": "#07241a",
+            "primary-container": "#1e3a2f",
+            "on-primary": "#ffffff",
+            "secondary": "#aa361e"
+          },
+          fontFamily: {
+            "display-xl": ["Playfair Display", "serif"],
+            "headline-lg": ["Playfair Display", "serif"],
+            "headline-md": ["Playfair Display", "serif"],
+            "headline-sm": ["Playfair Display", "serif"],
+            "label-lg": ["Space Grotesk", "sans-serif"],
+            "label-md": ["Space Grotesk", "sans-serif"],
+            "label-sm": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .tactile-card {
+      box-shadow: 2px 2px 0px #c1c8c3;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .tactile-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #07241a;
+    }
+    .tag-britpop {
+      background-color: #E0E7FF;
+      color: #312E81;
+    }
+    .tag-madchester {
+      background-color: #FFEDD5;
+      color: #9A3412;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased selection:bg-[#caeada] selection:text-[#032017]">
+  
+  <!-- Top Navigation Bar -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+    <div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a class="font-headline-md text-xl sm:text-2xl font-bold text-on-surface tracking-tight hover:text-primary transition-colors" href="index.html">
+          🎸 내 취향 저장소
+        </a>
+        <span class="hidden xs:inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-[10px] sm:text-xs text-on-surface-variant">
+          UK BANDS
+        </span>
+      </div>
+      <nav class="flex items-center gap-4 sm:gap-6">
+        <a class="border-b-2 border-primary text-primary font-label-lg text-xs sm:text-sm pb-1 font-semibold" href="index.html">
+          홈
+        </a>
+        <a class="text-on-surface-variant font-label-lg text-xs sm:text-sm pb-1 hover:text-primary transition-colors" href="list.html">
+          목록
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16 space-y-12 sm:space-y-16">
+    <!-- Hero Editorial Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4 sm:space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-surface-container-low border border-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-secondary"></span>
+          <span class="font-label-sm text-xs text-on-surface-variant tracking-wider">ISSUE NO. 09 · 1990–1999 ARCHIVE</span>
+        </div>
+        <h1 class="font-display-xl text-3xl sm:text-4xl md:text-5xl font-bold text-on-surface tracking-tight leading-tight">
+          브릿팝부터 매드체스터까지
+        </h1>
+        <p class="font-body-lg text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+          내가 사랑하는 영국 밴드 아카이브. 90년대 영국 음악을 대표하는 밴드들의 명곡과 역사를 만나보세요.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a class="w-full sm:w-auto text-center inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary-container text-on-primary font-label-lg text-sm font-semibold border border-primary shadow-[2px_2px_0px_#1e1b19] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#1e1b19] transition-all" href="list.html">
+            전체 목록 보러가기 →
+          </a>
+        </div>
+      </div>
+
+      <!-- Archival Liner-Note Callout -->
+      <aside class="lg:col-span-4 bg-surface-container-low border border-outline-variant border-l-4 border-l-secondary rounded-lg p-6 shadow-[2px_2px_0px_#e9e1dd] space-y-4">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+          <span class="font-label-md text-xs font-bold text-secondary tracking-widest">EDITOR'S LINER NOTE</span>
+          <span class="font-label-sm text-xs text-on-surface-variant">VINYL 33⅓ RPM</span>
+        </div>
+        <p class="font-body-sm text-sm text-on-surface-variant italic leading-relaxed">
+          "캠든 타운의 낡은 레코드 숍과 맨체스터의 빗속에서 피어난 90년대 사운드. 카세트테이프와 바이닐에 담긴 청춘의 기록을 한곳에 모았습니다."
+        </p>
+        <div class="pt-1 flex items-center gap-2 font-label-sm text-xs text-on-surface font-semibold">
+          <span class="material-symbols-outlined text-base text-primary">album</span>
+          <span>CURATED BY ARCHIVE 1994</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Featured Section ('🌟 이 달의 추천 밴드') -->
+    <section class="space-y-6">
+      <div class="flex items-baseline justify-between border-b border-outline-variant pb-3">
+        <h2 class="font-headline-lg text-2xl font-bold text-on-surface flex items-center gap-2">
+          <span>🌟</span> 이 달의 추천 밴드
+        </h2>
+        <a class="font-label-md text-sm text-secondary hover:underline flex items-center gap-1 font-semibold" href="list.html">
+          더 보기 &gt;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="featured-cards">
+        <!-- JS로 상위 2개 밴드 로드 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-high border-t border-outline-variant py-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6 text-center text-on-surface-variant font-label-sm text-xs">
+      <p>© 2026 내 취향 저장소 · 영국 밴드(브릿팝 &amp; 매드체스터) 아카이브 · NME &amp; MELODY MAKER VINTAGE EDITION</p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("featured-cards");
+      const featured = bandsData.slice(0, 2);
+
+      featured.forEach(band => {
+        const tagClass = band.category === "브릿팝" ? "tag-britpop" : "tag-madchester";
+        const card = document.createElement("a");
+        card.href = `detail.html?id=${band.id}`;
+        card.className = "group block bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden tactile-card";
+        card.innerHTML = `
+          <div class="aspect-[16/10] w-full overflow-hidden bg-surface-container">
+            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="${band.imageUrl}" alt="${band.title}">
+          </div>
+          <div class="p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded font-label-sm text-xs font-semibold ${tagClass}">
+                ${band.category}
+              </span>
+              <span class="font-label-sm text-xs text-on-surface-variant">CURATED PICK</span>
+            </div>
+            <h3 class="font-headline-md text-xl font-bold text-on-surface group-hover:text-secondary transition-colors">
+              ${band.title}
+            </h3>
+            <p class="font-body-sm text-sm text-on-surface-variant line-clamp-2 leading-relaxed">
+              ${band.summary}
+            </p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

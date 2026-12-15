@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html class="light" lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>내 취향 저장소 — 밴드 상세 아카이브</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fff8f5",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#faf2ee",
+            "surface-container": "#f4ece8",
+            "surface-container-high": "#eee7e3",
+            "surface-container-highest": "#e9e1dd",
+            "on-surface": "#1e1b19",
+            "on-surface-variant": "#424844",
+            "outline": "#727974",
+            "outline-variant": "#c1c8c3",
+            "primary": "#07241a",
+            "primary-container": "#1e3a2f",
+            "on-primary": "#ffffff",
+            "secondary": "#aa361e"
+          },
+          fontFamily: {
+            "headline-lg": ["Playfair Display", "serif"],
+            "headline-md": ["Playfair Display", "serif"],
+            "headline-sm": ["Playfair Display", "serif"],
+            "label-lg": ["Space Grotesk", "sans-serif"],
+            "label-md": ["Space Grotesk", "sans-serif"],
+            "label-sm": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .tactile-shadow {
+      box-shadow: 2px 2px 0px #c1c8c3;
+    }
+    .tactile-shadow-dark {
+      box-shadow: 2px 2px 0px #1e1b19;
+    }
+    .tactile-card-hover {
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .tactile-card-hover:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #c1c8c3;
+    }
+    .tag-britpop {
+      background-color: #E0E7FF;
+      color: #312E81;
+    }
+    .tag-madchester {
+      background-color: #FFEDD5;
+      color: #9A3412;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-[#caeada] selection:text-[#032017]">
+  
+  <!-- Top Navigation Bar -->
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-40">
+    <div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a class="font-headline-md text-xl sm:text-2xl font-bold text-on-surface tracking-tight hover:text-primary transition-colors" href="index.html">
+          🎸 내 취향 저장소
+        </a>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-xs text-on-surface-variant">
+          UK BANDS
+        </span>
+      </div>
+      <nav class="flex items-center gap-5 sm:gap-6">
+        <a class="text-on-surface-variant font-label-lg text-sm pb-1 hover:text-primary transition-colors" href="index.html">
+          홈
+        </a>
+        <a class="border-b-2 border-primary text-primary font-label-lg text-sm pb-1 font-semibold" href="list.html">
+          목록
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 md:py-12" id="detail-container">
+    <!-- JS 렌더링 영역 -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-high border-t border-outline-variant py-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6 text-center text-on-surface-variant font-label-sm text-xs">
+      <p>© 2026 내 취향 저장소 · 영국 밴드(브릿팝 &amp; 매드체스터) 아카이브 · NME &amp; MELODY MAKER VINTAGE EDITION</p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const mainContainer = document.getElementById("detail-container");
+      const params = new URLSearchParams(window.location.search);
+      const bandId = parseInt(params.get("id"), 10);
+
+      const currentIndex = bandsData.findIndex(b => b.id === bandId);
+
+      if (currentIndex === -1) {
+        mainContainer.innerHTML = `
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-12 text-center tactile-shadow my-12">
+            <h2 class="font-headline-lg text-2xl font-bold text-secondary mb-3">밴드 정보를 찾을 수 없습니다</h2>
+            <p class="font-body-md text-on-surface-variant mb-6">올바르지 않거나 변경된 아카이브 번호입니다.</p>
+            <a href="list.html" class="inline-flex items-center px-6 py-2.5 rounded-lg bg-primary text-white font-label-md text-xs font-bold">
+              ← 아카이브 목록으로 돌아가기
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      const band = bandsData[currentIndex];
+      const prevBand = currentIndex > 0 ? bandsData[currentIndex - 1] : null;
+      const nextBand = currentIndex < bandsData.length - 1 ? bandsData[currentIndex + 1] : null;
+
+      document.title = `${band.title} — 내 취향 저장소`;
+      const tagClass = band.category === "브릿팝" ? "tag-britpop" : "tag-madchester";
+
+      // 앨범 목록
+      let albumsHtml = "";
+      if (band.albums && band.albums.length > 0) {
+        const albumCards = band.albums.map(album => `
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden tactile-card-hover group">
+            <div class="aspect-square w-full overflow-hidden bg-surface-container">
+              <img src="${album.cover}" alt="${album.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            </div>
+            <div class="p-4 border-t border-outline-variant">
+              <p class="font-headline-md text-base font-bold text-on-surface leading-tight mb-1">${album.title}</p>
+              <p class="font-label-sm text-xs text-on-surface-variant font-medium">${album.year}</p>
+            </div>
+          </div>
+        `).join("");
+
+        albumsHtml = `
+          <section class="mb-12">
+            <div class="flex items-center gap-2 mb-4 border-b border-outline-variant pb-2">
+              <span class="font-label-md text-sm font-bold text-on-surface flex items-center gap-1.5">
+                <span>💿</span>
+                <span>대표 앨범 디스코그래피</span>
+              </span>
+              <span class="font-label-sm text-xs text-on-surface-variant">· 3 SELECTED VINYLS</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              ${albumCards}
+            </div>
+          </section>
+        `;
+      }
+
+      // 태그 목록
+      const tagsHtml = band.tags ? band.tags.map(t => `
+        <span class="inline-block px-2.5 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-xs text-on-surface-variant font-medium">
+          #${t}
+        </span>
+      `).join("") : "";
+
+      // 대표곡 유튜브 배너
+      let trackBannerHtml = "";
+      if (band.featuredTrack) {
+        trackBannerHtml = `
+          <div class="mb-10 bg-primary-container text-on-primary rounded-lg p-5 border border-primary tactile-shadow-dark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center shrink-0 text-xl border border-white/20">
+                🎧
+              </div>
+              <div>
+                <span class="block font-label-sm text-xs uppercase tracking-wider text-[#caeada] font-bold">FEATURED TRACK · 대표곡 추천</span>
+                <span class="font-headline-md text-lg font-bold">${band.featuredTrack.title}</span>
+                <span class="font-body-sm text-xs text-[#aecebe] ml-2">(${band.featuredTrack.album})</span>
+              </div>
+            </div>
+            <a href="${band.featuredTrack.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#cc0000] hover:bg-[#aa0000] text-white font-label-md text-xs font-bold transition-all shadow-md shrink-0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              YouTube에서 듣기 ↗
+            </a>
+          </div>
+        `;
+      }
+
+      // 본문 렌더링
+      mainContainer.innerHTML = `
+        <!-- Prominent Header Image -->
+        <figure class="mb-8 rounded-lg overflow-hidden border border-outline-variant tactile-shadow bg-surface-container-lowest">
+          <div class="aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden bg-surface-container">
+            <img class="w-full h-full object-cover" src="${band.imageUrl}" alt="${band.title}">
+          </div>
+          <figcaption class="px-4 py-2.5 bg-surface-container-low border-t border-outline-variant flex items-center justify-between font-label-sm text-xs text-on-surface-variant">
+            <span>ARCHIVE PHOTO · 35MM EDITORIAL PRINT</span>
+            <span>UK INDIE ARCHIVE</span>
+          </figcaption>
+        </figure>
+
+        <!-- Metadata & Identity -->
+        <section class="mb-8">
+          <div class="flex flex-wrap items-center gap-3 mb-3">
+            <span class="inline-flex items-center px-3 py-1 rounded font-label-sm text-xs font-semibold ${tagClass}">
+              ${band.category}
+            </span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant font-label-sm text-xs text-on-surface-variant">
+              NO. 00${band.id}
+            </span>
+          </div>
+          <h1 class="font-headline-lg text-3xl md:text-4xl font-bold text-on-surface mb-6 leading-tight">
+            ${band.title}
+          </h1>
+
+          <!-- Archival Info Box -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 tactile-shadow space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-4 border-b border-outline-variant">
+              <div class="space-y-1">
+                <div class="font-label-sm text-xs text-on-surface-variant flex items-center gap-1.5 font-bold">
+                  <span>📍</span>
+                  <span>결성 및 출신 (FORMATION &amp; ORIGIN)</span>
+                </div>
+                <p class="font-body-md text-sm text-on-surface font-semibold">${band.formed || ""} · ${band.origin || ""}</p>
+              </div>
+              <div class="space-y-1">
+                <div class="font-label-sm text-xs text-on-surface-variant flex items-center gap-1.5 font-bold">
+                  <span>👥</span>
+                  <span>핵심 라인업 (MEMBERS)</span>
+                </div>
+                <p class="font-body-md text-sm text-on-surface">${band.members ? band.members.join(", ") : ""}</p>
+              </div>
+            </div>
+            ${tagsHtml ? `
+            <div class="space-y-1.5">
+              <div class="font-label-sm text-xs text-on-surface-variant font-bold">🏷️ 키워드 테마</div>
+              <div class="flex flex-wrap gap-2">${tagsHtml}</div>
+            </div>
+            ` : ""}
+          </div>
+        </section>
+
+        <!-- Story / Content Body -->
+        <section class="mb-10 bg-surface-container-lowest border border-outline-variant rounded-lg p-6 md:p-8 tactile-shadow">
+          <div class="font-label-sm text-xs font-bold text-secondary tracking-widest uppercase mb-4 border-b border-outline-variant pb-2">
+            ARCHIVAL LINER NOTES &amp; HISTORY
+          </div>
+          <div class="font-body-lg text-base md:text-lg text-on-surface leading-relaxed whitespace-pre-line space-y-4">
+            ${band.content}
+          </div>
+        </section>
+
+        <!-- Featured Track Banner -->
+        ${trackBannerHtml}
+
+        <!-- Discography -->
+        ${albumsHtml}
+
+        <!-- Bottom Action & Navigation Bar -->
+        <section class="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <a href="list.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-xs font-bold tactile-card-hover">
+            <span>☰</span> 목록으로 돌아가기
+          </a>
+          <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-3">
+            ${prevBand ? `
+              <a href="detail.html?id=${prevBand.id}" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-xs font-bold tactile-card-hover">
+                ← 이전: ${prevBand.title.split('-')[0].trim()}
+              </a>
+            ` : `
+              <span class="flex-1 sm:flex-none inline-flex items-center justify-center px-3 sm:px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant text-outline font-label-md text-xs font-bold opacity-50 cursor-not-allowed">
+                ← 이전 없음
+              </span>
+            `}
+            ${nextBand ? `
+              <a href="detail.html?id=${nextBand.id}" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-xs font-bold tactile-card-hover">
+                다음: ${nextBand.title.split('-')[0].trim()} →
+              </a>
+            ` : `
+              <span class="flex-1 sm:flex-none inline-flex items-center justify-center px-3 sm:px-4 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant text-outline font-label-md text-xs font-bold opacity-50 cursor-not-allowed">
+                다음 없음 →
+              </span>
+            `}
+          </div>
+        </section>
+      `;
+    });
+  </script>
+</body>
+</html>
